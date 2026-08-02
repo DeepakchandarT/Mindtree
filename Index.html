@@ -31,226 +31,134 @@
   }
   .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}
 
-  /* ===== TOP CONTACT BAR ===== */
-  .topbar{
-    background:var(--green-900);
-    color:#fff;
-  }
-  .topbar-row{
-    max-width:1200px;
-    margin:0 auto;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:8px 34px;
-    padding:10px 6vw;
+  /* ===== TOP NAV ===== */
+  .topnav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 6vw;
+    background:rgba(251,250,246,.9);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(20,50,25,.08);
     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    font-size:13px;
   }
-  .topbar-row a{
-    color:#fff;
-    text-decoration:none;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    opacity:.92;
-    transition:opacity .2s ease;
-  }
-  .topbar-row a:hover{ opacity:1; }
-  .topbar-row svg{ width:15px; height:15px; flex:none; }
-
-  .social-row{
-    background:var(--green-900);
-    border-top:1px solid rgba(255,255,255,.12);
-  }
-  .social-row-inner{
-    max-width:1200px;
-    margin:0 auto;
-    display:flex;
-    justify-content:center;
-    gap:14px;
-    padding:10px 6vw 14px;
-  }
-  .social-row-inner a{
-    width:30px; height:30px;
-    border-radius:50%;
-    background:rgba(255,255,255,.14);
-    display:flex; align-items:center; justify-content:center;
-    color:#fff;
-    text-decoration:none;
-    transition:background .2s ease, transform .2s ease;
-  }
-  .social-row-inner a:hover{ background:var(--green-600); transform:translateY(-2px); }
-  .social-row-inner svg{ width:15px; height:15px; }
-
-  /* ===== NAV BAR ===== */
-  .navbar{
-    background:#fff;
-    position:relative;
-    z-index:30;
-    box-shadow:0 2px 14px rgba(16,51,20,.08);
-  }
-  .navbar-row{
-    max-width:1200px;
-    margin:0 auto;
-    padding:14px 6vw;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-  }
-  .brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    text-decoration:none;
-    color:var(--ink);
-  }
-  .brand-mark{
-    width:42px; height:42px;
-    border-radius:50%;
-    background:linear-gradient(135deg,var(--green-600),var(--green-900));
-    display:flex; align-items:center; justify-content:center;
-    color:#fff;
-    font-family:'Georgia',serif;
-    font-size:1.15rem;
-    flex:none;
-  }
-  .brand-text{
+  .topnav .brand{
     font-family:'Georgia','Iowan Old Style',serif;
-    line-height:1.15;
+    font-size:18px; font-weight:700; color:var(--green-900);
+    letter-spacing:.02em; text-decoration:none;
   }
-  .brand-text b{
-    display:block;
-    font-size:1.15rem;
-    color:var(--green-900);
-    font-weight:700;
-  }
-  .brand-text span{
-    display:block;
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    font-size:10.5px;
-    letter-spacing:.14em;
-    color:var(--green-600);
-    font-weight:700;
-  }
-  .nav-links{
-    display:flex;
-    align-items:center;
-    gap:32px;
-    list-style:none;
+  .topnav .brand span{ color:var(--green-600); }
+  .topnav .nav-links{
+    display:flex; align-items:center; gap:34px; list-style:none;
     margin:0; padding:0;
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    font-size:14.5px;
-    font-weight:600;
   }
-  .nav-links a{
-    color:var(--ink);
-    text-decoration:none;
+  .topnav .nav-links a{
+    text-decoration:none; color:var(--ink); font-size:14px; font-weight:600;
+    letter-spacing:.01em; position:relative; padding:4px 0;
     transition:color .2s ease;
   }
-  .nav-links a:hover, .nav-links a.active{ color:var(--green-600); }
-
-  .hamburger{
-    display:none;
-    flex-direction:column;
-    justify-content:center;
-    gap:5px;
-    width:40px; height:40px;
-    background:none;
-    border:none;
-    cursor:pointer;
-    padding:0;
+  .topnav .nav-links a::after{
+    content:''; position:absolute; left:0; right:100%; bottom:-2px; height:2px;
+    background:var(--green-600); transition:right .25s ease;
   }
-  .hamburger span{
-    width:100%; height:3px;
-    border-radius:2px;
-    background:var(--green-900);
-    transition:transform .25s ease, opacity .25s ease;
-  }
-  .hamburger.open span:nth-child(1){ transform:translateY(8px) rotate(45deg); }
-  .hamburger.open span:nth-child(2){ opacity:0; }
-  .hamburger.open span:nth-child(3){ transform:translateY(-8px) rotate(-45deg); }
-
-  @media (max-width:880px){
-    .nav-links{
-      display:none;
-      position:absolute;
-      top:100%; left:0; right:0;
-      flex-direction:column;
-      align-items:flex-start;
-      gap:0;
-      background:#fff;
-      box-shadow:0 16px 24px rgba(16,51,20,.1);
-    }
-    .nav-links.open{ display:flex; }
-    .nav-links a{
-      width:100%;
-      padding:14px 6vw;
-      border-top:1px solid var(--green-100);
-    }
-    .hamburger{ display:flex; }
-    .topbar-row{ font-size:12px; gap:6px 20px; }
-  }
-
-  /* ===== PAGE BANNER (hero image + breadcrumb) ===== */
-  .page-banner{
-    position:relative;
-    min-height:44vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    overflow:hidden;
-    padding:8vh 6vw 6vh;
-    background:linear-gradient(135deg,var(--green-900),var(--green-700) 55%,var(--green-600));
-  }
-  .page-banner::after{
-    content:'';
-    position:absolute;
-    inset:0;
-    background:radial-gradient(circle at 30% 20%, rgba(255,255,255,.08), transparent 55%);
-  }
-  .page-banner-content{
-    position:relative;
-    z-index:1;
-    color:#fff;
-    max-width:760px;
-  }
-  .page-banner h1{
-    font-family:'Georgia','Iowan Old Style',serif;
-    font-weight:400;
-    font-size:clamp(2rem,4.6vw,3.1rem);
-    margin:0 0 18px;
-    opacity:0;
-    animation:fadeUp .8s ease forwards;
-  }
-  .breadcrumb{
+  .topnav .nav-links a:hover{ color:var(--green-700); }
+  .topnav .nav-links a:hover::after{ right:0; }
+  .topnav .nav-cta{
     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    font-size:15px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    color:#fff;
-    opacity:0;
-    animation:fadeUp .8s ease forwards;
-    animation-delay:.15s;
+    display:inline-flex; align-items:center; gap:8px;
+    border-radius:30px; padding:9px 20px; font-size:13.5px; font-weight:700;
+    background:var(--green-700); color:#fff; border:1.5px solid var(--green-700);
+    text-decoration:none; transition:all .25s ease;
   }
-  .breadcrumb a{ color:#fff; text-decoration:none; opacity:.85; }
-  .breadcrumb a:hover{ opacity:1; }
-  .breadcrumb .sep{ opacity:.65; font-size:12px; }
-  .breadcrumb .current{ font-weight:700; }
+  .topnav .nav-cta:hover{ transform:translateY(-2px); box-shadow:0 10px 20px rgba(31,92,42,.2); }
+  .topnav .nav-toggle{ display:none; }
+  .topnav-mobile{ display:none; }
+  @media (max-width:880px){
+    .topnav .nav-links{ display:none; }
+    .topnav .nav-cta{ display:none; }
+    .topnav .nav-toggle{
+      display:flex; flex-direction:column; gap:4px; background:none; border:none; cursor:pointer; padding:6px;
+    }
+    .topnav .nav-toggle span{ width:22px; height:2px; background:var(--green-900); display:block; }
+    .topnav-mobile{
+      display:none; flex-direction:column; gap:2px;
+      position:sticky; top:57px; z-index:49;
+      background:var(--cream); border-bottom:1px solid rgba(20,50,25,.08);
+      padding:6px 6vw 14px;
+    }
+    .topnav-mobile.open{ display:flex; }
+    .topnav-mobile a{
+      text-decoration:none; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      font-size:15px; font-weight:600; padding:12px 0; border-bottom:1px solid rgba(20,50,25,.06);
+    }
+  }
 
   /* ===== HERO ===== */
   .hero{
     position:relative;
-    min-height:100vh;
-    padding:6vh 6vw 4vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
+    min-height:85vh;
+    padding:5.5vh 6vw 3.5vh;
+    display:grid;
+    grid-template-columns:1fr;
+    row-gap:28px;
+    align-content:center;
     overflow:hidden;
+  }
+  .hero-text{ padding-top:10px; }
+  .stats-section{
+    padding:4.5vh 6vw 5.5vh;
+  }
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .hero-bg::before{
+    content:'';
+    position:absolute;
+    inset:-20%;
+    background-image:repeating-linear-gradient(
+      120deg,
+      rgba(61,155,77,.07) 0px,
+      rgba(61,155,77,.07) 2px,
+      transparent 2px,
+      transparent 46px
+    );
+    background-size:200% 200%;
+    animation:stripeDrift 22s linear infinite;
+  }
+  .hero-bg::after{
+    content:'';
+    position:absolute;
+    inset:-20%;
+    background-image:repeating-linear-gradient(
+      120deg,
+      rgba(45,122,58,.05) 0px,
+      rgba(45,122,58,.05) 14px,
+      transparent 14px,
+      transparent 80px
+    );
+    background-size:220% 220%;
+    animation:stripeDrift 34s linear infinite reverse;
+  }
+  @keyframes stripeDrift{
+    0%{ background-position:0% 0%; }
+    100%{ background-position:100% 0%; }
+  }
+  .hero-text, .hero-slider, .stat-card{ position:relative; z-index:1; }
+  @media (min-width:881px){
+    .hero{
+      grid-template-columns:minmax(0,720px) minmax(0,1fr);
+      grid-template-rows:auto auto;
+      column-gap:5vw;
+      align-items:center;
+      padding:14vh 6vw 6vh;
+    }
+    .hero-text{ grid-column:1; grid-row:1; }
+    .hero-slider{ grid-column:2; grid-row:1; align-self:center; }
+    .stat-card{ grid-column:1 / -1; grid-row:2; }
   }
   .eyebrow{
     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
@@ -287,16 +195,15 @@
 
   /* ===== HERO IMAGE SLIDER (replaces globe) ===== */
   .hero-slider{
-    position:absolute;
-    right:-2vw;
-    top:50%;
-    transform:translateY(-50%);
-    width:min(52vw,680px);
+    position:relative;
+    width:100%;
+    max-width:680px;
     aspect-ratio:16/9;
-    border-radius:20px;
+    border-radius:0;
     overflow:hidden;
     box-shadow:0 26px 60px rgba(20,50,25,.18);
     opacity:0;
+    perspective:1600px;
     animation:fadeIn 1.2s ease forwards;
     animation-delay:.3s;
   }
@@ -306,12 +213,26 @@
     position:absolute;
     inset:0;
     opacity:0;
-    transition:opacity 1s ease;
+    transform:rotateY(90deg);
+    transform-origin:center;
+    backface-visibility:hidden;
+    transition:transform .7s cubic-bezier(.4,0,.2,1), opacity .45s ease;
+    pointer-events:none;
   }
   .hero-slider .slide img{
     width:100%; height:100%; object-fit:cover; display:block;
   }
-  .hero-slider .slide.active{ opacity:1; z-index:1; }
+  .hero-slider .slide.active{
+    opacity:1;
+    transform:rotateY(0deg);
+    z-index:2;
+    pointer-events:auto;
+  }
+  .hero-slider .slide.leaving{
+    opacity:0;
+    transform:rotateY(-90deg);
+    z-index:1;
+  }
   .hero-slider .slide-caption{
     position:absolute; left:0; right:0; bottom:0;
     padding:14px 18px 12px;
@@ -345,9 +266,8 @@
   .hero-slider .slider-arrow.next{ right:10px; }
 
   .stat-card{
-    position:absolute;
-    left:6vw; right:6vw;
-    bottom:4vh;
+    position:relative;
+    width:100%;
     max-width:880px;
     background:#fff;
     border-radius:16px;
@@ -695,46 +615,30 @@
 </style>
 </head>
 <body>
-<div class="topbar">
-<div class="topbar-row">
-<a href="tel:+919891123070"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>+91 98911 23070</a>
-<a href="mailto:connect@mindtreeinternational.com"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path><path d="M22 6l-10 7L2 6"></path></svg>connect@mindtreeinternational.com</a>
-</div>
-</div>
-<div class="social-row">
-<div class="social-row-inner">
-<a aria-label="Facebook" href="#"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a>
-<a aria-label="Instagram" href="#"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg></a>
-<a aria-label="LinkedIn" href="#"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.71h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H9z"></path></svg></a>
-</div>
-</div>
-<nav class="navbar">
-<div class="navbar-row">
-<a class="brand" href="#">
-<span class="brand-mark">M</span>
-<span class="brand-text"><b>Mindtree</b><span>INTERNATIONAL</span></span>
-</a>
-<ul class="nav-links" id="navLinks">
-<li><a class="active" href="#">Home</a></li>
-<li><a href="#">About Us</a></li>
-<li><a href="#">What We Do</a></li>
-<li><a href="#">Our Reach</a></li>
-<li><a href="#">Contact</a></li>
+<nav class="topnav">
+<a class="brand" href="#home">MINDTREE <span>International</span></a>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about-us">About Us</a></li>
+<li><a href="#what-we-do">What We Do</a></li>
+<li><a href="#our-reach">Our Reach</a></li>
+<li><a href="#contact">Contact</a></li>
 </ul>
-<button aria-label="Toggle menu" class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
-</div>
+<a class="nav-cta" href="#contact">Get In Touch</a>
+<button aria-label="Toggle menu" class="nav-toggle" id="navToggle">
+<span></span><span></span><span></span>
+</button>
 </nav>
-<div class="page-banner">
-<div class="page-banner-content">
-<h1>We Build Connections</h1>
-<div class="breadcrumb">
-<a href="#">Home</a>
-<span class="sep">›</span>
-<span class="current">Welcome</span>
+<div class="topnav-mobile" id="navMobile">
+<a href="#home">Home</a>
+<a href="#about-us">About Us</a>
+<a href="#what-we-do">What We Do</a>
+<a href="#our-reach">Our Reach</a>
+<a href="#contact">Contact</a>
 </div>
-</div>
-</div>
-<header class="hero">
+<header id="home" class="hero">
+<div class="hero-bg" aria-hidden="true"></div>
+<div class="hero-text">
 <div class="eyebrow">MARKETING &amp; OUTREACH PARTNER</div>
 <h1 class="headline">
 <span class="line1">We Build Connections.</span>
@@ -742,8 +646,9 @@
 </h1>
 <p class="sub">Mindtree International helps global education brands strengthen their presence in India through strategic marketing, outreach and institutional partnerships.</p>
 <div style="display:flex; gap:14px; margin-top:8px; opacity:0; animation:fadeUp .8s ease forwards; animation-delay:.65s;">
-<a class="btn filled" href="#">Explore Our Reach →</a>
-<a class="btn" href="#">What We Do →</a>
+<a class="btn filled" href="#our-reach">Explore Our Reach →</a>
+<a class="btn" href="#what-we-do">What We Do →</a>
+</div>
 </div>
 <!-- HERO IMAGE SLIDER -->
 <div aria-hidden="true" class="hero-slider" id="heroSlider">
@@ -760,31 +665,67 @@
 <button aria-label="Next slide" class="slider-arrow next">›</button>
 <div class="slider-dots"></div>
 </div>
-<div class="stat-card sans">
-<div class="stat">
-
-<b class="countup" data-suffix="+" data-target="5000">0</b>
-<span>Schools &amp; Colleges Associated</span>
-</div>
-<div class="stat">
-
-<b class="countup" data-suffix="+" data-target="28">0</b>
-<span>States &amp; UTs Covered</span>
-</div>
-<div class="stat">
-
-<b class="countup" data-suffix="+" data-target="100">0</b>
-<span>Cities Active</span>
-</div>
-<div class="stat">
-
-<b class="countup" data-suffix="L+" data-target="10">0</b>
-<span>Students Reached Annually</span>
-</div>
-</div>
 </header>
+<section id="stats" class="stats-section reveal">
+  <div class="stat-card sans">
+    <div class="stat">
+      <b class="countup" data-suffix="+" data-target="5000">0</b>
+      <span>Schools &amp; Colleges Associated</span>
+    </div>
+    <div class="stat">
+      <b class="countup" data-suffix="+" data-target="28">0</b>
+      <span>States &amp; UTs Covered</span>
+    </div>
+    <div class="stat">
+      <b class="countup" data-suffix="+" data-target="100">0</b>
+      <span>Cities Active</span>
+    </div>
+    <div class="stat">
+      <b class="countup" data-suffix="L+" data-target="10">0</b>
+      <span>Students Reached Annually</span>
+    </div>
+  </div>
+</section>
+<section id="about-us">
+<div class="label reveal">ABOUT US</div>
+<h2 class="section-title reveal">Bringing Global Education Brands to India</h2>
+<p class="lead reveal">We help institutions expand across India through strategic outreach, authentic partnerships, and purpose-driven campaigns that connect them with students, schools, and colleges.</p>
+</section>
+<section id="smart-planning">
+<div class="label reveal">SMART PLANNING</div>
+<h2 class="section-title reveal">Plan Your India Outreach in Minutes</h2>
+<p class="lead reveal">Use our simple planner to get a customized outreach strategy based on your goals.</p>
+<div class="reveal" style="margin:18px 0 10px;"><a class="btn" href="#contact">Try Our Planner →</a></div>
+<div class="steps reveal">
+<div class="step"><b>Select Country</b><span>1</span></div>
+<div class="connector"></div>
+<div class="step"><b>Choose State(s)</b><span>2</span></div>
+<div class="connector"></div>
+<div class="step"><b>Define Audience</b><span>3</span></div>
+<div class="connector"></div>
+<div class="step"><b>Campaign Duration</b><span>4</span></div>
+<div class="connector"></div>
+<div class="step"><b>Get Strategy</b><span>5</span></div>
+</div>
+</section>
+<section id="partner-journey">
+<div class="label reveal">PARTNER JOURNEY</div>
+<h2 class="section-title reveal">From Strategy to Meaningful Results</h2>
+<p class="lead reveal">We follow a proven approach to ensure measurable outcomes for our partners.</p>
+<div class="steps reveal" style="margin-top:50px;">
+<div class="step"><b>Research &amp; Planning</b></div>
+<div class="connector"></div>
+<div class="step"><b>Outreach &amp; Partnerships</b></div>
+<div class="connector"></div>
+<div class="step"><b>Campaign Execution</b></div>
+<div class="connector"></div>
+<div class="step"><b>Engagement &amp; Nurturing</b></div>
+<div class="connector"></div>
+<div class="step"><b>Results &amp; Growth</b></div>
+</div>
+</section>
 <!-- ===== NETWORK / INDIA MAP ===== -->
-<section class="map-section">
+<section id="our-reach" class="map-section">
 <div class="label reveal">OUR NETWORK</div>
 <h2 class="section-title reveal">A Pan India Network That Delivers</h2>
 <p class="lead reveal">Click a state to see how many partner institutions we have there.</p>
@@ -804,12 +745,24 @@
 <script id="state-data" type="application/json">
 {"W": 600, "H": 680, "states": [{"name": "Andaman and Nicobar", "label": "Andaman &\nNicobar", "cx": 501.8, "cy": 491.7, "d": "M492.9,498.3 L493.8,504.6 L490.2,505.5 L490.0,500.5 L492.9,498.3 Z M495.3,486.1 L496.3,488.8 L494.4,489.3 L494.2,488.2 L495.3,486.1 Z M496.5,471.7 L497.1,475.1 L498.1,475.4 L497.2,475.5 L496.0,479.9 L497.4,477.7 L498.2,478.3 L495.8,483.2 L497.6,483.0 L496.7,486.7 L492.7,479.4 L493.7,477.4 L494.7,478.9 L496.5,471.7 Z M496.4,456.7 L496.8,459.0 L495.8,460.8 L495.0,458.8 L495.7,458.9 L496.4,456.7 Z M498.3,531.1 L499.0,533.1 L497.1,533.4 L496.9,531.6 L498.3,531.1 Z M498.0,470.2 L500.2,471.1 L500.0,471.4 L499.7,471.4 L499.6,471.5 L500.0,472.5 L497.7,475.1 L498.0,470.2 Z M500.4,457.9 L501.8,466.5 L500.7,468.3 L500.6,468.0 L500.0,467.5 L500.1,467.3 L499.1,466.5 L499.4,467.2 L500.4,468.1 L498.2,467.0 L500.3,470.0 L497.9,470.0 L496.8,470.4 L496.1,464.3 L498.2,463.0 L496.9,459.9 L498.1,460.3 L498.3,458.7 L498.6,458.5 L499.2,459.0 L499.9,458.9 L500.3,458.5 L500.4,457.9 Z M500.9,476.4 L502.6,476.0 L503.2,478.7 L500.9,476.4 Z M503.0,445.2 L502.9,449.1 L503.5,448.9 L504.2,449.8 L503.7,450.5 L503.2,449.2 L501.4,449.7 L502.6,451.0 L503.7,451.1 L503.1,454.9 L501.9,456.2 L501.1,454.8 L500.3,455.4 L500.7,455.4 L500.4,456.1 L500.6,456.5 L501.2,457.1 L500.1,456.8 L499.5,457.9 L499.9,458.8 L499.2,459.0 L499.3,448.5 L499.8,448.5 L500.1,448.0 L499.8,447.1 L501.0,446.5 L500.8,445.9 L502.2,446.0 L503.0,445.2 Z M519.2,570.9 L521.2,575.6 L518.8,580.4 L517.2,576.3 L515.5,575.4 L515.4,573.1 L519.2,570.9 Z M516.6,567.8 L517.4,568.4 L515.3,570.8 L514.9,568.2 L516.6,567.8 Z M510.0,555.3 L511.6,557.1 L511.5,558.3 L508.7,557.0 L510.0,555.3 Z M512.9,551.1 L513.3,555.0 L512.3,555.8 L511.4,552.3 L512.9,551.1 Z", "pins": [{"x": 512.5, "y": 489.2, "type": "School", "name": "Andaman Public School", "since": 2019, "img": "https://picsum.photos/seed/AndamanandNicobar0/200/130"}]}, {"name": "Andhra Pradesh", "label": "Andhra\nPradesh", "cx": 235.8, "cy": 385.3, "d": "M290.9,382.3 L287.6,382.6 L290.3,385.7 L283.0,389.1 L278.6,390.8 L275.0,389.8 L272.3,390.2 L271.9,389.8 L271.5,389.8 L263.9,402.2 L260.8,402.7 L260.4,400.1 L259.8,399.6 L258.1,399.3 L249.8,403.5 L246.0,410.5 L246.2,412.5 L245.3,412.7 L245.4,415.3 L245.6,420.4 L248.4,425.0 L246.8,434.4 L250.7,447.9 L247.3,442.1 L247.2,444.3 L246.5,442.4 L245.4,444.8 L246.7,446.4 L249.6,447.1 L250.6,449.2 L244.6,445.9 L242.9,449.8 L238.9,451.1 L239.4,452.6 L233.1,450.1 L233.0,452.8 L228.9,453.8 L227.6,456.4 L218.7,455.4 L215.6,462.7 L214.3,461.8 L213.8,464.2 L212.0,464.2 L208.5,462.8 L209.5,459.5 L211.6,457.9 L213.8,459.4 L213.1,457.1 L216.2,451.3 L212.0,450.2 L212.5,445.0 L206.3,443.9 L206.8,439.6 L203.6,440.2 L204.3,437.7 L201.1,438.0 L199.0,442.0 L193.8,443.1 L193.3,439.9 L188.4,438.3 L188.2,441.5 L184.7,441.8 L185.6,438.1 L182.7,433.5 L185.3,433.2 L185.4,435.6 L187.8,436.8 L191.1,436.2 L192.8,439.0 L191.8,434.2 L194.8,433.7 L194.8,431.5 L192.5,430.2 L192.5,432.9 L190.5,430.1 L187.9,430.0 L187.0,432.4 L183.7,431.9 L182.6,428.9 L184.4,427.2 L180.2,424.8 L182.2,418.1 L180.2,417.4 L180.3,415.7 L186.5,416.8 L188.0,414.4 L188.2,411.7 L184.3,407.1 L185.5,404.2 L187.3,404.2 L186.2,399.0 L195.0,398.5 L194.6,392.0 L196.6,390.3 L189.6,387.7 L194.1,385.4 L194.8,377.0 L192.4,372.8 L195.0,368.7 L198.5,367.4 L193.6,365.6 L197.9,357.9 L195.7,356.2 L196.9,351.8 L195.4,348.5 L196.7,346.4 L199.5,346.3 L201.5,341.3 L203.6,341.0 L199.9,336.9 L201.7,335.7 L202.0,331.4 L208.1,332.8 L208.4,329.3 L210.9,328.4 L210.9,319.3 L214.5,321.7 L221.5,322.4 L223.7,326.5 L228.1,328.3 L229.4,325.3 L233.9,327.6 L240.7,326.1 L243.9,329.5 L241.6,335.4 L243.1,337.0 L242.6,341.3 L257.0,347.0 L260.1,352.2 L259.0,353.9 L260.9,352.6 L261.5,354.7 L263.7,353.9 L265.2,361.6 L267.4,360.2 L276.4,360.9 L284.6,356.1 L289.3,357.6 L293.5,346.6 L296.6,352.7 L300.0,348.6 L305.0,349.8 L305.7,346.6 L304.1,344.7 L306.6,342.0 L308.0,343.1 L311.8,340.8 L310.0,337.6 L313.0,338.5 L313.1,336.1 L314.5,337.3 L316.3,334.4 L318.8,339.1 L319.6,337.3 L321.2,341.0 L325.4,342.5 L330.0,341.8 L332.0,337.2 L335.5,337.2 L337.0,336.1 L335.5,335.0 L337.8,334.5 L338.6,336.5 L326.3,351.1 L315.3,356.9 L309.2,363.0 L308.2,365.4 L296.2,371.3 L291.4,374.8 L289.1,378.5 L291.1,380.1 L291.2,377.8 L291.4,379.1 L290.9,382.3 Z M289.2,383.3 L291.4,382.6 L290.3,385.0 L289.2,383.3 Z", "pins": [{"x": 226.1, "y": 387.3, "type": "School", "name": "Andhra Pradesh Model School", "since": 2019, "img": "https://picsum.photos/seed/AndhraPradesh0/200/130"}, {"x": 225.9, "y": 383.3, "type": "College", "name": "Andhra Pradesh College of Engineering", "since": 2019, "img": "https://picsum.photos/seed/AndhraPradesh1/200/130"}]}, {"name": "Arunachal Pradesh", "label": "Arunachal\nPradesh", "cx": 535.6, "cy": 158.1, "d": "M563.5,129.8 L566.8,134.3 L569.7,133.9 L564.2,137.5 L565.2,140.9 L572.3,137.4 L571.4,139.1 L574.1,143.4 L567.2,150.6 L569.8,152.0 L575.1,149.6 L589.7,154.9 L587.9,157.3 L590.0,158.4 L589.5,160.9 L586.9,160.6 L579.7,166.4 L584.7,176.7 L579.1,174.7 L577.8,171.7 L574.2,171.3 L563.9,174.1 L556.6,180.9 L550.5,184.7 L546.8,184.9 L546.0,177.8 L551.2,176.0 L552.3,173.4 L559.8,173.5 L562.3,171.3 L558.9,170.2 L559.6,167.7 L557.1,164.2 L561.5,159.5 L554.1,159.7 L531.4,167.6 L527.2,166.0 L527.4,168.3 L518.4,175.7 L519.0,177.2 L512.1,179.9 L502.8,180.3 L495.6,177.9 L484.7,180.8 L483.0,175.5 L484.9,173.0 L482.9,169.2 L475.7,169.1 L473.9,167.1 L475.4,163.7 L473.7,161.7 L480.9,164.5 L486.7,161.6 L488.8,163.3 L493.7,162.4 L497.2,159.1 L496.2,156.4 L506.7,152.2 L506.0,150.1 L509.1,146.1 L520.8,145.5 L526.5,137.3 L533.3,134.5 L534.7,132.1 L538.1,135.7 L550.2,138.3 L557.5,131.9 L563.5,129.8 Z", "pins": [{"x": 533.8, "y": 165.9, "type": "School", "name": "Arunachal Pradesh Public School", "since": 2020, "img": "https://picsum.photos/seed/ArunachalPradesh0/200/130"}, {"x": 538.7, "y": 160.1, "type": "College", "name": "Arunachal Pradesh Institute of Technology", "since": 2023, "img": "https://picsum.photos/seed/ArunachalPradesh1/200/130"}]}, {"name": "Assam", "label": "Assam", "cx": 499.0, "cy": 191.5, "d": "M561.0,160.1 L557.1,164.3 L559.6,167.7 L558.9,170.2 L562.3,171.4 L559.8,173.5 L552.2,173.4 L551.2,176.0 L540.0,179.9 L537.2,183.2 L531.5,185.2 L528.5,189.4 L527.7,187.4 L522.3,195.1 L521.8,200.1 L518.2,202.2 L517.7,199.2 L509.0,207.5 L511.8,212.2 L506.3,222.1 L504.6,222.2 L503.2,230.1 L499.0,230.7 L497.7,227.9 L491.8,235.5 L490.9,233.2 L486.8,233.3 L488.5,223.6 L487.3,220.4 L492.3,220.9 L491.0,218.5 L492.2,216.2 L498.5,214.0 L498.1,211.8 L493.8,209.1 L495.5,206.6 L493.9,207.3 L490.2,203.4 L485.7,205.0 L487.0,200.4 L485.6,199.6 L485.9,199.2 L486.9,198.6 L488.4,197.0 L481.0,198.5 L479.0,196.2 L476.0,200.4 L474.1,197.9 L473.1,201.1 L467.1,204.0 L466.6,201.3 L462.7,202.1 L461.6,199.6 L445.2,199.3 L440.7,203.8 L443.2,206.4 L440.3,207.6 L439.2,202.2 L440.7,199.7 L436.8,194.8 L440.0,190.9 L440.1,183.9 L445.4,183.7 L451.0,180.6 L456.7,183.3 L476.3,182.6 L479.7,180.4 L483.6,181.7 L495.6,177.9 L502.8,180.3 L515.4,179.4 L527.4,168.3 L527.2,166.0 L531.4,167.6 L554.1,159.7 L561.0,160.1 Z", "pins": [{"x": 496.5, "y": 202.9, "type": "School", "name": "Assam Public School", "since": 2023, "img": "https://picsum.photos/seed/Assam0/200/130"}, {"x": 507.6, "y": 186.5, "type": "College", "name": "Assam College of Engineering", "since": 2023, "img": "https://picsum.photos/seed/Assam1/200/130"}]}, {"name": "Bihar", "label": "Bihar", "cx": 355.6, "cy": 204.9, "d": "M326.4,168.5 L329.6,171.1 L336.1,172.0 L337.6,174.4 L336.6,177.8 L342.9,179.5 L344.1,181.6 L347.6,181.3 L347.9,183.5 L356.3,181.2 L360.6,187.3 L364.1,185.3 L370.0,186.3 L378.0,190.2 L384.8,186.9 L385.2,189.6 L390.1,191.6 L401.0,188.9 L403.8,191.3 L405.3,187.9 L407.8,187.6 L406.7,188.8 L408.7,191.9 L402.5,195.5 L399.3,200.1 L404.1,204.7 L404.6,208.8 L401.7,207.7 L398.8,209.6 L399.9,214.4 L394.8,211.5 L392.7,214.5 L389.7,214.0 L389.1,216.6 L386.2,217.9 L384.3,226.2 L381.9,225.5 L381.6,227.5 L375.4,226.2 L372.5,230.9 L369.0,229.1 L369.9,226.6 L366.1,226.2 L364.5,222.8 L362.5,223.7 L358.3,221.9 L356.8,226.7 L349.2,227.8 L345.4,230.7 L345.2,229.5 L341.6,230.8 L339.6,227.7 L333.6,232.5 L329.6,229.3 L329.6,227.0 L326.0,228.7 L323.6,225.6 L321.2,227.7 L313.8,227.8 L314.7,225.8 L310.3,218.0 L310.9,214.4 L320.6,209.7 L325.7,204.1 L329.5,205.3 L330.4,203.6 L336.3,203.9 L334.3,201.0 L324.8,196.6 L323.9,193.9 L326.9,193.7 L327.2,191.1 L321.9,189.6 L325.4,185.8 L332.0,186.1 L328.4,183.9 L328.6,181.4 L324.8,180.8 L322.3,172.4 L320.4,172.3 L321.2,170.2 L326.4,168.5 Z", "pins": []}, {"name": "Chandigarh", "label": "Chandigarh", "cx": 180.3, "cy": 104.6, "d": "M181.3,105.6 L179.5,105.4 L178.8,104.1 L180.9,103.6 L181.3,105.6 Z", "pins": [{"x": 175.7, "y": 112.2, "type": "School", "name": "Chandigarh Model School", "since": 2019, "img": "https://picsum.photos/seed/Chandigarh0/200/130"}, {"x": 182.3, "y": 107.9, "type": "College", "name": "Chandigarh University", "since": 2019, "img": "https://picsum.photos/seed/Chandigarh1/200/130"}]}, {"name": "Chhattisgarh", "label": "Chhattisgarh", "cx": 284.8, "cy": 292.5, "d": "M310.5,236.2 L317.8,241.8 L319.3,246.2 L323.9,245.5 L324.5,255.3 L326.7,258.8 L331.2,258.6 L331.3,260.5 L328.2,264.6 L323.9,266.6 L323.9,270.6 L316.2,274.0 L314.5,277.2 L315.6,281.0 L310.6,287.9 L311.9,290.8 L309.3,290.3 L307.7,295.1 L296.7,294.8 L293.2,301.3 L291.0,300.1 L291.9,316.4 L298.2,317.8 L298.2,320.6 L295.7,322.1 L295.8,320.3 L290.8,321.0 L288.7,317.6 L282.9,315.6 L281.6,316.7 L281.1,319.4 L285.3,321.9 L284.6,327.5 L287.7,329.2 L288.9,339.2 L285.7,343.2 L281.8,344.4 L283.1,346.2 L279.0,350.4 L274.7,352.1 L271.9,361.2 L267.4,360.2 L265.0,361.5 L263.7,353.9 L261.5,354.7 L260.9,352.6 L259.0,353.9 L258.8,349.2 L254.1,344.8 L251.1,345.6 L249.2,342.4 L251.3,341.1 L249.7,337.7 L252.0,332.7 L255.7,329.5 L259.3,331.8 L262.1,328.2 L257.5,325.3 L255.2,321.2 L252.3,321.7 L255.3,316.3 L252.0,312.8 L256.7,311.0 L256.8,305.6 L254.0,305.4 L255.9,304.0 L255.2,299.1 L252.8,297.6 L253.5,294.4 L257.8,291.8 L258.7,283.6 L260.5,282.9 L262.4,275.6 L264.4,276.5 L266.5,269.2 L276.5,267.2 L279.4,264.7 L279.5,260.6 L282.9,258.9 L282.9,256.5 L287.1,255.3 L287.8,251.6 L282.5,247.5 L276.3,248.0 L275.6,246.4 L277.9,243.8 L276.4,240.1 L279.8,242.0 L282.5,240.7 L294.4,242.5 L300.0,239.0 L306.5,240.4 L310.5,236.2 Z", "pins": [{"x": 289.9, "y": 294.0, "type": "School", "name": "Chhattisgarh Model School", "since": 2022, "img": "https://picsum.photos/seed/Chhattisgarh0/200/130"}, {"x": 289.1, "y": 290.8, "type": "College", "name": "Chhattisgarh University", "since": 2022, "img": "https://picsum.photos/seed/Chhattisgarh1/200/130"}]}, {"name": "Dadra and Nagar Haveli", "label": "Dadra & Nagar\nHaveli", "cx": 107.1, "cy": 313.7, "d": "M104.0,312.2 L109.0,311.4 L106.8,313.6 L110.0,313.9 L109.5,316.4 L105.2,315.3 L104.0,312.2 Z", "pins": [{"x": 117.3, "y": 310.4, "type": "School", "name": "Dadra Model School", "since": 2020, "img": "https://picsum.photos/seed/DadraandNagarHaveli0/200/130"}, {"x": 111.9, "y": 307.6, "type": "College", "name": "Dadra University", "since": 2023, "img": "https://picsum.photos/seed/DadraandNagarHaveli1/200/130"}]}, {"name": "Daman and Diu", "label": "Daman & Diu", "cx": 62.9, "cy": 301.3, "d": "M61.3,298.5 L63.9,299.7 L62.2,300.7 L63.8,301.2 L62.6,303.9 L59.4,302.6 L61.3,298.5 Z", "pins": [{"x": 71.9, "y": 306.8, "type": "School", "name": "Daman Academy", "since": 2023, "img": "https://picsum.photos/seed/DamanandDiu0/200/130"}, {"x": 74.4, "y": 292.1, "type": "College", "name": "Daman Degree College", "since": 2020, "img": "https://picsum.photos/seed/DamanandDiu1/200/130"}]}, {"name": "Delhi", "label": "Delhi", "cx": 187.1, "cy": 146.0, "d": "M189.2,142.3 L191.6,146.6 L189.7,150.3 L181.7,147.8 L183.7,142.6 L189.2,142.3 Z", "pins": [{"x": 178.7, "y": 145.7, "type": "School", "name": "Delhi Public School", "since": 2019, "img": "https://picsum.photos/seed/Delhi0/200/130"}]}, {"name": "Goa", "label": "Goa", "cx": 126.5, "cy": 409.7, "d": "M123.1,401.5 L125.4,404.7 L130.4,403.8 L132.1,411.0 L130.5,411.7 L131.4,416.0 L129.6,418.4 L126.2,418.4 L123.6,415.1 L123.1,409.9 L121.1,408.7 L122.9,408.9 L123.3,408.6 L121.2,407.7 L119.0,402.5 L123.1,401.5 Z", "pins": [{"x": 128.3, "y": 418.7, "type": "School", "name": "Goa Academy", "since": 2021, "img": "https://picsum.photos/seed/Goa0/200/130"}, {"x": 131.2, "y": 412.0, "type": "College", "name": "Goa Degree College", "since": 2019, "img": "https://picsum.photos/seed/Goa1/200/130"}]}, {"name": "Gujarat", "label": "Gujarat", "cx": 77.6, "cy": 264.1, "d": "M12.9,244.0 L14.2,242.5 L14.7,242.3 L14.8,242.6 L13.2,246.2 L10.2,246.2 L12.5,245.2 L10.9,245.3 L12.9,244.0 Z M14.9,238.3 L13.1,240.2 L13.0,241.8 L12.3,241.7 L12.0,241.8 L12.2,242.1 L11.6,242.3 L11.0,244.6 L10.5,241.5 L11.0,241.5 L11.2,241.1 L11.5,241.7 L12.0,241.4 L11.8,239.9 L14.9,238.3 Z M86.7,224.2 L92.7,226.0 L90.7,226.7 L94.5,228.2 L94.9,230.1 L96.5,228.2 L104.0,231.7 L107.5,228.5 L107.2,230.4 L110.1,231.0 L107.2,234.6 L110.4,238.0 L112.9,235.7 L112.7,242.4 L115.7,245.8 L118.6,245.7 L118.1,249.1 L127.5,252.2 L134.9,260.9 L132.9,265.2 L126.3,267.2 L127.8,269.6 L129.2,268.4 L131.2,270.1 L126.8,270.8 L128.3,278.7 L121.6,281.4 L123.3,284.5 L121.1,285.4 L122.6,287.9 L131.5,286.5 L131.9,287.9 L126.7,288.2 L121.8,294.3 L117.2,294.4 L123.5,298.1 L124.4,302.9 L118.8,306.4 L114.5,303.5 L114.1,313.5 L110.7,315.1 L109.1,313.5 L107.0,314.4 L109.1,311.8 L107.7,310.4 L100.3,314.9 L101.1,311.0 L103.1,310.0 L103.3,302.8 L100.0,294.9 L99.2,294.6 L98.9,294.7 L98.8,296.0 L98.1,296.2 L97.3,292.3 L99.5,288.5 L98.5,289.1 L99.1,287.4 L100.3,287.1 L100.4,287.0 L100.4,286.8 L99.2,287.0 L98.1,288.0 L97.5,286.8 L102.2,284.5 L96.3,284.6 L95.6,278.8 L97.2,273.9 L100.7,274.5 L101.7,273.0 L103.1,273.5 L103.7,273.1 L103.9,272.4 L96.4,272.3 L95.3,274.0 L95.5,273.0 L95.0,273.2 L94.3,271.9 L93.4,271.8 L93.9,270.8 L93.5,270.3 L92.9,270.5 L93.9,273.4 L92.7,272.5 L92.5,275.4 L92.0,275.0 L92.0,274.3 L91.5,273.9 L91.9,274.3 L91.8,275.0 L92.1,275.3 L91.2,279.3 L91.6,275.8 L89.1,277.1 L90.1,278.8 L88.6,278.2 L90.7,279.9 L90.9,283.1 L90.6,282.1 L89.7,281.4 L89.6,281.3 L89.4,281.3 L89.4,281.3 L89.3,281.4 L91.7,285.3 L87.2,291.8 L87.9,293.9 L66.8,303.1 L63.3,303.5 L63.8,301.2 L62.2,300.7 L63.6,298.8 L60.6,298.0 L59.2,302.7 L48.0,295.7 L40.3,287.3 L41.3,286.3 L40.8,284.8 L38.7,285.0 L40.3,287.1 L37.8,285.4 L24.9,271.8 L27.5,268.4 L27.5,270.1 L30.0,269.5 L29.3,271.7 L30.8,272.8 L35.8,271.2 L36.0,269.3 L37.6,271.6 L40.6,268.5 L42.0,270.0 L42.7,268.0 L49.2,267.0 L50.8,264.8 L51.0,263.4 L52.0,262.9 L53.0,260.6 L54.4,259.4 L55.3,257.8 L55.8,256.6 L54.7,256.8 L54.0,257.5 L52.9,259.4 L48.4,258.8 L48.6,258.2 L48.8,257.9 L49.0,257.6 L49.0,257.5 L49.0,257.5 L47.8,259.0 L48.6,259.6 L42.0,261.0 L40.1,263.5 L38.7,262.1 L35.5,262.6 L19.4,255.1 L17.9,253.4 L18.2,253.3 L18.2,253.7 L18.8,253.8 L19.6,252.7 L18.8,252.2 L20.7,252.2 L21.2,252.0 L21.3,251.5 L19.2,252.0 L18.9,251.2 L18.3,250.5 L18.3,250.9 L17.8,250.3 L17.4,250.4 L17.4,249.7 L16.9,249.7 L16.6,248.4 L16.1,248.1 L16.2,245.1 L21.4,240.7 L18.3,241.2 L16.7,243.0 L16.5,241.7 L19.5,239.9 L17.2,239.0 L21.2,239.0 L21.6,232.4 L23.9,234.3 L25.1,232.7 L38.1,232.7 L40.5,234.8 L46.0,234.9 L48.4,232.5 L57.4,229.9 L57.4,233.2 L62.0,233.8 L68.4,230.3 L66.0,229.4 L65.8,227.5 L68.0,224.7 L82.9,226.2 L86.7,224.2 Z", "pins": []}, {"name": "Haryana", "label": "Haryana", "cx": 171.7, "cy": 135.0, "d": "M180.2,101.4 L187.9,105.5 L187.1,107.9 L188.9,109.6 L196.6,111.8 L187.2,123.7 L187.3,136.9 L189.3,140.9 L183.7,142.6 L183.6,146.2 L181.6,147.3 L188.2,150.7 L191.5,148.7 L194.3,150.6 L195.5,159.9 L189.5,163.1 L185.7,162.4 L186.5,164.0 L184.3,165.7 L182.5,164.8 L184.1,156.0 L182.2,154.4 L175.7,159.4 L174.4,155.8 L170.8,155.2 L171.7,158.3 L168.1,158.9 L169.5,162.0 L164.3,161.5 L165.8,157.4 L163.8,157.0 L166.9,155.8 L156.2,146.7 L155.3,138.8 L152.4,136.2 L153.1,133.8 L146.8,134.4 L142.1,131.0 L137.2,132.5 L135.9,130.1 L137.6,128.5 L137.4,124.1 L134.6,123.4 L135.8,120.1 L138.2,121.1 L141.3,119.3 L145.0,122.0 L146.9,120.8 L147.0,123.0 L148.8,122.4 L149.8,124.1 L148.3,125.9 L149.6,128.2 L154.0,123.0 L165.9,124.1 L169.9,121.8 L168.4,120.6 L169.1,116.0 L171.5,117.0 L173.2,115.2 L174.0,117.2 L177.0,117.6 L177.7,115.1 L175.9,113.9 L180.1,110.5 L183.5,111.4 L180.2,101.4 Z", "pins": [{"x": 171.1, "y": 138.9, "type": "School", "name": "Haryana Public School", "since": 2021, "img": "https://picsum.photos/seed/Haryana0/200/130"}]}, {"name": "Himachal Pradesh", "label": "Himachal\nPradesh", "cx": 189.5, "cy": 80.9, "d": "M181.0,54.9 L183.3,59.0 L191.4,63.2 L199.0,60.2 L204.4,67.8 L212.1,64.4 L212.5,67.1 L210.3,69.4 L213.4,69.5 L215.0,71.2 L213.5,74.6 L216.5,75.1 L220.0,79.5 L218.5,83.6 L221.2,87.1 L218.8,89.0 L224.5,97.0 L211.8,93.5 L202.5,96.3 L198.6,103.9 L201.0,108.6 L196.1,111.5 L187.3,108.3 L187.9,105.5 L177.2,99.2 L177.6,95.0 L173.6,93.7 L172.3,90.6 L170.9,93.0 L168.5,93.2 L163.0,80.5 L156.7,77.9 L157.6,74.8 L163.8,71.0 L162.1,69.4 L163.3,64.5 L160.8,61.8 L164.8,61.6 L172.8,55.9 L181.0,54.9 Z", "pins": [{"x": 201.3, "y": 88.6, "type": "School", "name": "Himachal Pradesh Academy", "since": 2022, "img": "https://picsum.photos/seed/HimachalPradesh0/200/130"}, {"x": 198.8, "y": 77.2, "type": "College", "name": "Himachal Pradesh Degree College", "since": 2021, "img": "https://picsum.photos/seed/HimachalPradesh1/200/130"}]}, {"name": "Jammu and Kashmir", "label": "Jammu &\nKashmir", "cx": 184.3, "cy": 37.7, "d": "M216.0,72.1 L220.1,70.1 L221.7,70.1 L223.2,73.4 L225.1,75.0 L225.9,74.3 L227.2,74.3 L227.5,72.9 L230.4,71.2 L232.4,72.1 L235.3,69.0 L232.1,65.6 L231.4,63.7 L232.7,61.0 L225.4,59.8 L224.2,56.1 L227.3,55.5 L224.2,50.0 L226.0,48.9 L231.2,49.1 L233.4,47.7 L233.6,46.6 L235.0,45.4 L233.7,42.5 L238.2,42.4 L237.9,40.2 L239.2,39.3 L242.5,38.9 L242.6,37.2 L244.2,34.5 L244.4,32.0 L246.7,27.4 L246.1,25.3 L243.3,24.2 L241.6,21.8 L239.6,22.6 L232.6,20.8 L231.9,19.2 L229.3,19.5 L229.0,20.9 L228.0,21.6 L225.3,20.8 L220.7,21.2 L218.4,22.7 L216.9,22.3 L213.4,24.0 L212.4,26.0 L210.9,25.3 L209.7,25.5 L208.6,27.1 L207.4,26.4 L204.1,27.0 L201.4,26.2 L201.8,25.4 L201.3,24.1 L197.2,22.9 L196.4,21.9 L193.6,22.1 L191.6,21.2 L190.3,19.5 L191.5,18.0 L189.1,15.9 L186.5,15.5 L184.5,13.2 L183.0,13.4 L180.2,11.4 L175.1,9.6 L173.0,7.0 L170.8,6.2 L168.8,2.5 L166.7,2.7 L164.9,4.1 L163.7,3.6 L162.2,4.7 L160.9,2.9 L159.3,2.9 L158.9,2.0 L156.1,3.4 L154.5,3.3 L151.8,4.8 L150.4,4.6 L150.0,5.5 L148.6,6.0 L145.8,4.7 L142.9,4.4 L143.4,5.6 L145.6,6.3 L144.7,7.4 L143.0,7.8 L138.9,6.9 L134.0,7.7 L131.9,11.2 L130.1,11.4 L130.1,12.2 L128.5,13.4 L125.6,14.1 L124.6,17.0 L125.6,17.7 L124.6,19.4 L127.0,20.7 L133.3,20.0 L134.3,20.6 L134.0,22.5 L138.2,24.9 L141.8,24.8 L144.1,25.5 L144.3,26.5 L142.8,28.1 L143.3,30.2 L144.3,29.8 L149.8,32.1 L148.5,32.9 L148.6,34.5 L146.8,36.0 L143.5,36.8 L141.4,39.9 L138.7,40.0 L137.8,43.1 L139.4,45.4 L139.8,49.0 L140.8,50.6 L140.3,54.6 L141.3,55.3 L140.3,58.8 L141.8,60.9 L141.3,62.7 L146.5,64.3 L153.1,67.9 L157.4,67.5 L157.1,70.1 L157.7,71.9 L162.4,68.1 L163.3,64.5 L160.8,61.8 L164.8,61.6 L172.8,55.9 L181.0,54.9 L183.3,59.0 L188.6,61.8 L190.2,61.8 L190.6,60.7 L192.2,62.9 L199.0,60.2 L203.2,66.2 L205.8,65.2 L207.0,66.7 L212.1,64.4 L212.5,67.1 L210.3,69.4 L213.6,69.7 L215.9,68.5 L216.1,70.6 L214.9,71.4 L216.0,72.1 Z", "pins": [{"x": 179.9, "y": 44.4, "type": "School", "name": "Jammu Model School", "since": 2021, "img": "https://picsum.photos/seed/JammuandKashmir0/200/130"}]}, {"name": "Jharkhand", "label": "Jharkhand", "cx": 354.7, "cy": 245.1, "d": "M393.1,212.3 L398.9,213.5 L398.7,216.6 L402.6,220.4 L399.6,223.0 L401.4,226.4 L398.6,226.7 L399.4,230.2 L395.9,233.4 L397.0,235.3 L393.1,235.9 L392.4,238.6 L388.1,237.4 L388.1,241.7 L379.2,241.6 L379.2,244.4 L372.2,245.6 L369.4,249.7 L364.4,246.5 L364.4,248.3 L360.7,249.1 L360.1,254.2 L361.8,255.5 L364.2,255.2 L367.7,258.2 L374.2,258.3 L372.1,259.6 L371.7,262.5 L378.6,266.6 L381.1,272.9 L372.1,271.9 L364.2,266.7 L362.6,268.9 L364.0,274.2 L361.6,278.6 L358.7,278.1 L359.6,275.7 L357.2,276.9 L351.5,274.8 L348.2,277.9 L343.2,276.2 L345.9,272.1 L344.9,268.4 L329.5,271.2 L323.8,267.6 L331.5,259.3 L327.6,257.6 L326.7,258.8 L324.5,255.3 L323.9,245.5 L319.3,246.2 L317.8,241.8 L310.4,236.2 L312.9,231.0 L311.8,228.2 L321.2,227.7 L323.6,225.6 L326.0,228.7 L329.7,227.1 L329.6,229.3 L333.6,232.5 L339.6,227.7 L341.6,230.8 L345.2,229.5 L345.4,230.7 L349.2,227.8 L356.8,226.7 L358.3,221.9 L362.5,223.7 L364.5,222.8 L366.1,226.2 L369.9,226.6 L369.0,229.1 L372.5,230.9 L375.4,226.2 L381.6,227.5 L381.9,225.5 L384.3,226.2 L386.8,217.1 L389.1,216.6 L389.7,214.0 L392.6,214.5 L393.1,212.3 Z", "pins": [{"x": 360.4, "y": 242.6, "type": "School", "name": "Jharkhand Sr. Secondary School", "since": 2019, "img": "https://picsum.photos/seed/Jharkhand0/200/130"}]}, {"name": "Karnataka", "label": "Karnataka", "cx": 168.4, "cy": 422.7, "d": "M192.1,348.6 L192.0,351.1 L196.9,351.8 L195.7,356.2 L197.9,357.9 L193.6,365.6 L198.5,367.2 L195.0,368.7 L192.4,372.8 L194.8,377.0 L194.1,385.4 L189.6,387.7 L196.6,391.2 L194.6,392.0 L195.0,398.5 L188.5,398.0 L185.3,400.3 L187.4,403.7 L184.3,407.1 L188.1,413.6 L186.5,416.8 L180.4,415.4 L180.2,417.4 L182.2,418.1 L180.2,424.8 L184.4,427.2 L182.6,428.9 L183.8,432.0 L187.0,432.4 L187.9,430.0 L190.5,430.1 L192.5,432.9 L192.5,430.2 L194.8,431.5 L194.8,433.7 L191.8,434.2 L192.8,439.0 L191.1,436.2 L187.8,436.8 L185.4,435.6 L185.3,433.2 L182.7,433.5 L185.6,438.1 L184.8,441.8 L188.2,441.5 L188.4,438.3 L193.3,439.9 L194.3,443.1 L199.0,442.0 L201.1,438.0 L204.3,437.7 L203.6,440.2 L207.0,439.8 L206.3,443.9 L212.5,445.0 L212.0,450.2 L216.2,451.3 L213.1,457.1 L213.1,458.0 L213.8,458.6 L213.8,459.4 L211.6,457.9 L209.1,461.4 L201.3,459.3 L199.4,463.2 L196.6,463.3 L197.2,468.2 L194.1,472.3 L199.3,473.0 L198.1,477.5 L194.5,477.7 L193.2,481.3 L182.9,480.6 L181.7,484.8 L173.2,483.0 L173.1,481.2 L167.2,479.3 L167.2,476.9 L162.4,477.4 L153.5,470.7 L153.4,466.5 L152.0,467.3 L150.6,465.6 L151.7,464.7 L146.2,463.2 L145.1,460.7 L142.6,461.4 L137.9,439.7 L135.3,436.2 L133.1,425.8 L132.1,425.4 L132.4,426.3 L131.5,426.3 L130.3,422.0 L127.2,420.7 L128.0,420.0 L127.4,418.7 L130.7,417.5 L131.8,413.2 L130.5,411.7 L132.1,411.0 L130.4,403.8 L127.3,403.5 L129.9,401.2 L132.6,401.5 L134.7,396.2 L132.7,395.9 L135.2,395.0 L135.3,392.4 L131.9,391.6 L132.7,389.1 L130.4,387.2 L130.8,386.2 L133.1,386.5 L134.8,383.9 L136.8,386.0 L139.1,385.0 L139.2,382.8 L143.7,381.7 L144.0,378.3 L149.5,380.3 L150.9,378.0 L158.6,377.9 L156.7,369.5 L157.8,367.7 L161.1,369.8 L162.8,368.8 L163.7,370.7 L172.6,370.9 L171.6,365.3 L175.4,362.1 L178.8,363.6 L180.7,360.7 L179.7,359.3 L183.2,359.0 L184.0,353.6 L187.1,354.3 L189.7,349.2 L192.1,348.6 Z", "pins": [{"x": 167.2, "y": 423.9, "type": "School", "name": "Karnataka Model School", "since": 2022, "img": "https://picsum.photos/seed/Karnataka0/200/130"}]}, {"name": "Kerala", "label": "Kerala", "cx": 173.1, "cy": 507.1, "d": "M145.3,461.1 L146.2,463.2 L151.7,464.7 L151.9,467.3 L153.4,466.5 L153.5,470.7 L156.7,473.4 L161.0,474.9 L162.6,477.5 L167.2,476.9 L167.4,479.5 L173.1,481.2 L173.7,483.6 L169.5,485.0 L169.8,487.1 L175.7,489.2 L174.0,492.6 L179.4,492.0 L180.8,495.3 L177.9,497.7 L182.9,500.7 L181.0,503.6 L181.3,510.2 L184.3,511.9 L189.3,509.3 L190.1,516.8 L187.9,523.9 L191.7,524.1 L192.8,526.0 L187.5,535.6 L189.7,538.6 L188.0,541.1 L190.2,545.0 L188.1,549.5 L184.4,548.1 L175.9,537.8 L171.8,527.6 L169.8,516.7 L170.7,519.4 L171.4,518.5 L171.3,519.1 L171.4,519.8 L171.9,521.8 L171.4,518.6 L172.0,519.4 L172.4,519.6 L172.2,520.0 L172.2,522.0 L173.0,522.5 L172.3,523.8 L172.1,525.4 L174.6,525.7 L175.0,525.3 L173.3,524.6 L172.5,518.7 L171.4,518.2 L171.4,518.2 L171.3,518.1 L171.4,518.0 L171.3,517.8 L171.3,517.8 L171.1,517.3 L171.2,517.1 L171.0,517.3 L171.1,517.4 L171.1,517.5 L170.4,515.4 L170.0,515.4 L170.3,514.5 L169.1,513.1 L169.2,514.2 L169.9,516.6 L169.5,516.5 L166.4,505.2 L163.3,500.3 L162.2,493.4 L155.1,480.4 L154.2,480.9 L151.1,477.5 L152.3,477.8 L152.6,477.5 L152.9,478.0 L153.1,478.0 L152.6,477.2 L150.5,476.2 L151.8,476.1 L151.3,474.3 L153.2,473.6 L149.6,474.3 L149.8,475.9 L149.2,476.2 L149.6,475.0 L142.6,461.4 L145.3,461.1 Z", "pins": [{"x": 167.8, "y": 505.1, "type": "School", "name": "Kerala Academy", "since": 2022, "img": "https://picsum.photos/seed/Kerala0/200/130"}, {"x": 184.1, "y": 498.7, "type": "College", "name": "Kerala College of Engineering", "since": 2020, "img": "https://picsum.photos/seed/Kerala1/200/130"}]}, {"name": "Lakshadweep", "label": "Lakshadweep", "cx": 104.3, "cy": 507.1, "d": "M98.3,504.6 L98.6,504.9 L97.9,505.3 L98.3,504.6 Z", "pins": [{"x": 108.1, "y": 495.4, "type": "School", "name": "Lakshadweep Model School", "since": 2021, "img": "https://picsum.photos/seed/Lakshadweep0/200/130"}]}, {"name": "Madhya Pradesh", "label": "Madhya\nPradesh", "cx": 210.5, "cy": 247.3, "d": "M212.0,181.3 L224.4,185.0 L227.2,191.7 L223.4,195.8 L224.6,196.9 L221.8,202.5 L219.6,203.5 L220.7,206.0 L213.3,207.2 L210.6,210.9 L213.5,215.8 L208.0,221.2 L210.1,225.0 L209.1,227.9 L212.3,232.8 L214.8,230.4 L220.4,234.6 L223.9,231.2 L222.2,225.5 L219.6,226.2 L220.2,222.1 L217.1,219.1 L216.0,213.3 L213.2,212.7 L217.7,209.6 L219.9,211.3 L220.9,209.8 L219.7,209.8 L219.3,208.4 L221.3,209.8 L222.3,207.3 L224.2,210.9 L222.1,210.7 L220.3,212.4 L221.4,213.8 L223.7,211.5 L222.1,215.2 L224.7,212.9 L225.0,215.5 L230.1,216.0 L230.6,211.6 L234.3,213.0 L232.5,216.1 L234.3,216.7 L235.8,214.9 L241.4,216.5 L241.4,213.6 L249.5,209.9 L252.8,214.9 L250.7,218.3 L256.5,216.9 L256.1,216.2 L256.2,215.3 L259.8,217.2 L258.3,215.7 L260.8,216.2 L261.8,214.5 L260.3,219.5 L266.9,220.5 L269.6,215.1 L273.9,216.9 L275.5,214.5 L276.3,217.2 L282.1,218.2 L283.3,221.7 L288.0,221.9 L289.9,226.0 L297.2,224.3 L299.9,226.3 L298.3,227.2 L299.3,232.4 L297.2,235.6 L300.1,239.0 L296.6,241.4 L280.4,242.0 L276.1,240.4 L277.9,243.8 L275.6,246.4 L276.3,248.0 L282.5,247.5 L287.8,251.6 L287.1,255.3 L282.9,256.5 L282.9,258.9 L279.5,260.6 L279.4,264.7 L276.5,267.2 L266.5,269.2 L264.4,276.5 L262.4,275.6 L260.5,282.9 L258.7,283.6 L257.6,291.1 L252.4,290.3 L249.6,285.4 L235.2,287.0 L234.3,284.4 L229.1,283.4 L228.9,284.8 L222.9,286.0 L223.2,288.1 L213.3,287.8 L212.3,285.5 L203.5,290.1 L196.5,290.5 L193.2,287.2 L196.9,287.0 L195.7,283.8 L190.6,282.6 L180.8,285.9 L177.4,293.9 L168.5,296.1 L167.0,290.3 L149.6,289.6 L143.3,285.2 L136.5,284.2 L134.2,277.4 L128.3,278.8 L126.8,270.8 L131.2,270.1 L129.2,268.4 L127.8,269.6 L126.3,267.2 L132.9,265.2 L134.9,260.9 L131.8,256.8 L140.2,253.9 L135.6,251.5 L144.0,245.6 L143.3,240.7 L145.1,237.6 L143.1,233.0 L140.3,232.6 L142.4,229.0 L139.5,228.1 L141.2,222.4 L143.1,225.2 L145.6,222.9 L142.2,222.5 L141.9,219.0 L146.1,221.2 L148.4,217.5 L152.1,217.5 L150.4,220.6 L153.5,221.1 L151.3,222.1 L149.3,220.2 L149.5,223.9 L161.9,223.7 L163.2,229.2 L159.6,230.2 L161.6,233.3 L160.0,235.5 L161.8,236.7 L159.1,238.8 L155.4,237.3 L154.3,239.8 L156.8,242.2 L158.8,243.0 L159.1,240.1 L164.6,239.6 L164.3,237.7 L167.7,236.3 L168.7,231.6 L169.3,233.9 L175.6,235.0 L178.8,232.6 L179.0,234.8 L182.9,235.6 L181.2,227.6 L184.2,229.1 L186.2,226.9 L185.4,224.1 L181.0,222.0 L183.9,220.9 L182.0,218.2 L192.8,216.1 L192.1,210.2 L189.0,212.2 L180.3,212.2 L176.2,209.6 L174.6,204.1 L187.4,193.8 L212.0,181.3 Z", "pins": [{"x": 198.6, "y": 245.4, "type": "School", "name": "Madhya Pradesh Academy", "since": 2023, "img": "https://picsum.photos/seed/MadhyaPradesh0/200/130"}]}, {"name": "Maharashtra", "label": "Maharashtra", "cx": 167.2, "cy": 328.5, "d": "M134.2,277.7 L137.1,284.6 L143.3,285.2 L151.2,290.0 L167.0,290.3 L167.7,295.3 L170.6,296.3 L177.4,293.9 L180.8,285.9 L190.6,282.6 L195.7,283.8 L196.9,287.0 L193.2,287.2 L196.5,290.5 L203.5,290.1 L212.3,285.5 L213.3,287.8 L223.2,288.1 L222.9,286.0 L228.9,284.8 L229.1,283.4 L234.3,284.4 L235.2,287.0 L249.6,285.4 L252.4,290.3 L257.8,291.6 L253.0,295.8 L255.9,304.0 L254.0,305.4 L256.8,305.6 L256.7,311.0 L252.0,312.8 L255.3,316.3 L252.3,321.7 L255.2,321.2 L257.5,325.3 L262.1,328.2 L259.3,331.8 L255.7,329.5 L253.9,330.8 L249.7,337.7 L251.3,341.2 L246.6,343.9 L242.3,340.8 L243.1,337.0 L241.6,335.4 L243.9,329.5 L240.2,325.7 L233.9,327.6 L229.4,325.3 L228.1,328.3 L223.7,326.5 L221.5,322.4 L214.5,321.7 L210.9,319.3 L210.9,328.4 L208.4,329.3 L208.1,332.8 L202.0,331.4 L201.7,335.7 L199.9,336.9 L203.6,341.0 L199.4,343.9 L199.5,346.3 L196.7,346.4 L196.2,351.2 L192.1,351.2 L193.0,349.6 L191.2,348.3 L187.1,354.3 L184.0,353.6 L183.2,359.0 L179.7,359.3 L180.7,360.7 L178.8,363.6 L175.4,362.1 L171.6,365.3 L172.6,370.9 L163.7,370.7 L162.8,368.8 L161.1,369.8 L157.8,367.7 L156.7,369.5 L158.6,377.9 L150.9,378.0 L149.5,380.3 L144.0,378.3 L143.7,381.7 L139.2,382.8 L139.1,385.0 L136.8,386.0 L134.8,383.9 L133.1,386.5 L130.8,386.3 L132.7,389.1 L132.0,391.7 L135.5,393.0 L135.1,395.2 L132.7,395.9 L134.7,396.2 L132.6,401.5 L129.9,401.2 L125.9,404.8 L122.9,401.0 L119.0,402.4 L114.5,395.9 L113.6,388.9 L111.8,386.8 L113.3,386.0 L111.8,385.0 L110.6,376.6 L111.3,377.0 L111.9,376.4 L109.3,371.2 L108.2,360.7 L106.1,358.4 L106.4,356.5 L104.2,352.9 L104.8,351.7 L107.3,354.3 L107.3,350.8 L106.3,351.3 L106.1,352.0 L103.8,350.2 L102.6,343.5 L106.2,337.5 L104.8,336.3 L101.7,339.6 L102.3,332.1 L101.2,333.6 L101.3,327.0 L98.6,320.5 L99.4,318.4 L100.7,319.0 L100.3,314.9 L103.0,313.1 L109.1,316.6 L111.7,313.5 L114.0,313.6 L114.6,303.4 L118.8,306.4 L124.4,302.9 L123.5,298.1 L120.9,297.5 L120.5,295.5 L118.6,295.6 L117.2,294.4 L121.8,294.3 L124.4,289.8 L132.0,287.0 L122.6,287.9 L121.1,285.4 L123.3,283.9 L121.6,281.4 L134.2,277.7 Z", "pins": [{"x": 162.8, "y": 319.5, "type": "School", "name": "Maharashtra Public School", "since": 2022, "img": "https://picsum.photos/seed/Maharashtra0/200/130"}, {"x": 176.8, "y": 335.2, "type": "College", "name": "Maharashtra Degree College", "since": 2022, "img": "https://picsum.photos/seed/Maharashtra1/200/130"}]}, {"name": "Manipur", "label": "Manipur", "cx": 519.9, "cy": 223.6, "d": "M533.7,205.5 L533.3,208.2 L535.8,209.3 L533.8,214.1 L537.0,215.7 L537.0,217.9 L528.7,231.5 L525.4,241.1 L517.4,238.0 L512.5,239.2 L509.4,236.0 L507.5,237.8 L501.9,235.9 L504.6,222.2 L506.3,222.1 L510.4,213.2 L511.8,212.2 L514.5,214.4 L519.0,207.2 L528.4,208.6 L533.7,205.5 Z", "pins": [{"x": 517.4, "y": 223.2, "type": "School", "name": "Manipur Sr. Secondary School", "since": 2019, "img": "https://picsum.photos/seed/Manipur0/200/130"}, {"x": 512.5, "y": 235.2, "type": "College", "name": "Manipur Degree College", "since": 2020, "img": "https://picsum.photos/seed/Manipur1/200/130"}]}, {"name": "Meghalaya", "label": "Meghalaya", "cx": 468.2, "cy": 207.7, "d": "M479.6,196.5 L481.0,198.5 L488.5,197.0 L485.6,199.6 L487.0,200.4 L485.7,205.0 L490.2,203.4 L493.9,207.3 L495.5,206.6 L493.8,209.1 L498.1,211.8 L498.5,214.1 L491.0,217.8 L484.0,214.6 L451.8,215.5 L439.6,212.5 L440.3,207.6 L443.2,206.3 L440.8,203.6 L445.2,199.3 L461.6,199.6 L462.7,202.1 L466.6,201.3 L467.1,204.0 L473.1,201.1 L474.1,197.9 L476.0,200.4 L479.6,196.5 Z", "pins": []}, {"name": "Mizoram", "label": "Mizoram", "cx": 499.2, "cy": 251.9, "d": "M498.4,229.9 L502.9,230.5 L501.9,235.9 L509.1,237.2 L511.2,244.5 L510.2,255.3 L508.3,258.0 L505.0,257.1 L504.2,263.8 L506.5,272.7 L503.3,274.0 L502.6,278.2 L501.5,277.3 L500.6,279.0 L496.8,274.9 L494.6,278.4 L487.7,241.9 L489.1,240.0 L488.4,233.2 L490.9,233.2 L491.8,235.6 L497.7,227.9 L498.4,229.9 Z", "pins": [{"x": 501.6, "y": 242.4, "type": "School", "name": "Mizoram Model School", "since": 2023, "img": "https://picsum.photos/seed/Mizoram0/200/130"}]}, {"name": "Nagaland", "label": "Nagaland", "cx": 531.6, "cy": 197.2, "d": "M546.0,177.8 L546.8,184.9 L543.4,189.5 L545.8,196.9 L542.5,200.3 L543.1,203.2 L540.2,207.1 L534.8,209.1 L533.3,208.2 L533.6,204.5 L528.5,208.6 L519.0,207.2 L514.5,214.3 L512.4,213.5 L509.0,207.5 L517.7,199.2 L518.2,202.2 L521.8,200.1 L522.3,195.1 L527.7,187.4 L528.5,189.4 L531.4,185.3 L537.2,183.2 L540.6,179.7 L546.0,177.8 Z", "pins": []}, {"name": "Orissa", "label": "Orissa", "cx": 332.1, "cy": 307.6, "d": "M364.2,266.7 L382.7,276.4 L383.9,280.6 L388.0,278.8 L388.7,281.8 L392.6,283.4 L392.9,285.7 L385.5,287.5 L379.8,293.9 L382.7,301.3 L379.9,302.3 L378.5,305.4 L384.2,303.5 L378.0,308.1 L378.7,311.0 L372.6,314.4 L373.2,314.5 L372.7,315.3 L372.7,315.4 L372.8,315.7 L372.7,315.3 L373.2,315.2 L373.5,314.3 L374.6,313.6 L373.8,314.2 L373.1,315.4 L372.2,316.4 L371.7,316.5 L371.2,318.1 L369.2,316.4 L369.2,316.6 L368.8,316.4 L368.4,316.5 L368.2,317.1 L370.3,318.1 L369.8,318.6 L370.7,318.5 L361.6,320.9 L352.0,325.1 L339.2,335.3 L337.0,334.3 L335.5,337.2 L332.0,337.2 L330.0,341.8 L321.6,341.3 L316.3,334.4 L314.5,337.3 L313.1,336.1 L313.0,338.5 L310.0,337.6 L311.8,340.8 L308.0,343.1 L306.6,342.0 L304.1,344.7 L305.7,346.6 L305.0,349.8 L300.0,348.6 L296.6,352.7 L293.5,346.6 L291.3,349.2 L291.3,354.6 L289.4,357.6 L284.6,356.1 L276.4,360.9 L271.9,361.1 L274.7,352.1 L279.0,350.4 L283.1,346.2 L281.8,344.4 L285.7,343.2 L288.9,339.2 L287.7,329.2 L284.6,327.5 L285.3,321.9 L281.1,319.4 L281.5,316.9 L282.9,315.6 L288.7,317.6 L290.8,321.0 L292.9,319.5 L295.9,320.3 L295.7,322.1 L298.1,321.0 L298.2,317.8 L291.9,316.4 L291.0,300.1 L293.2,301.3 L296.7,294.8 L306.3,295.7 L309.3,290.3 L311.9,290.8 L310.6,287.9 L315.6,281.0 L314.5,277.2 L316.4,273.8 L323.9,270.6 L323.7,267.4 L329.5,271.2 L344.9,268.4 L345.9,272.1 L343.4,276.4 L348.2,277.9 L350.8,274.8 L357.2,276.9 L359.6,275.7 L358.7,278.1 L361.6,278.6 L364.3,271.8 L362.7,268.5 L364.2,266.7 Z M380.9,302.3 L383.4,303.4 L381.9,303.4 L381.2,303.8 L380.5,304.4 L381.1,303.6 L380.9,303.1 L378.8,304.8 L380.9,302.3 Z", "pins": [{"x": 334.8, "y": 297.3, "type": "School", "name": "Orissa Model School", "since": 2023, "img": "https://picsum.photos/seed/Orissa0/200/130"}]}, {"name": "Puducherry", "label": "Puducherry", "cx": 221.9, "cy": 478.7, "d": "M238.6,497.8 L241.5,496.7 L240.9,499.8 L241.5,499.9 L240.7,499.9 L238.6,497.8 Z M238.5,476.6 L239.2,478.2 L241.2,477.5 L240.5,480.1 L237.7,479.0 L238.5,476.6 Z M152.9,473.4 L150.5,476.0 L151.3,477.3 L151.1,477.4 L149.6,474.3 L152.9,473.4 Z", "pins": [{"x": 213.5, "y": 472.8, "type": "School", "name": "Puducherry Academy", "since": 2023, "img": "https://picsum.photos/seed/Puducherry0/200/130"}, {"x": 218.6, "y": 469.6, "type": "College", "name": "Puducherry Degree College", "since": 2022, "img": "https://picsum.photos/seed/Puducherry1/200/130"}]}, {"name": "Punjab", "label": "Punjab", "cx": 153.3, "cy": 102.5, "d": "M162.5,68.0 L163.7,71.2 L157.6,74.8 L156.7,77.9 L163.0,80.5 L168.5,93.2 L170.9,93.0 L172.3,90.6 L173.6,93.7 L177.5,94.8 L177.2,99.2 L181.9,103.4 L178.8,104.3 L182.2,105.7 L183.5,111.5 L180.1,110.5 L175.9,113.9 L177.7,115.1 L177.0,117.6 L174.0,117.2 L173.2,115.2 L171.5,117.0 L169.1,116.0 L168.4,120.6 L169.9,121.8 L165.9,124.1 L154.0,123.0 L149.6,128.2 L148.3,125.9 L149.8,124.1 L148.8,122.4 L147.0,123.0 L146.9,120.8 L145.0,122.0 L141.3,119.3 L138.1,121.1 L123.2,119.8 L124.7,115.5 L122.8,111.6 L136.4,98.0 L139.1,97.4 L135.4,96.6 L138.1,90.2 L135.6,85.0 L137.3,81.8 L143.5,78.2 L150.0,77.7 L152.4,74.8 L151.7,72.7 L155.1,74.0 L162.5,68.0 Z", "pins": [{"x": 152.9, "y": 92.6, "type": "School", "name": "Punjab Public School", "since": 2021, "img": "https://picsum.photos/seed/Punjab0/200/130"}, {"x": 159.1, "y": 102.0, "type": "College", "name": "Punjab College of Engineering", "since": 2023, "img": "https://picsum.photos/seed/Punjab1/200/130"}]}, {"name": "Rajasthan", "label": "Rajasthan", "cx": 122.3, "cy": 187.0, "d": "M123.2,119.6 L135.7,120.3 L134.6,123.4 L137.4,124.1 L137.6,128.5 L135.9,130.1 L137.2,132.5 L142.1,131.0 L146.8,134.4 L153.1,133.8 L152.4,136.2 L155.3,138.8 L156.2,146.7 L166.9,155.8 L163.8,157.0 L165.8,157.4 L164.3,161.5 L169.5,162.0 L168.1,158.9 L171.7,158.3 L170.8,155.2 L174.4,155.8 L175.7,159.4 L181.0,154.6 L182.9,154.8 L184.1,156.0 L183.0,165.6 L186.5,164.0 L185.7,162.4 L190.8,162.8 L191.5,168.2 L197.1,171.9 L198.2,174.7 L194.8,176.8 L199.9,178.2 L193.3,181.3 L193.8,183.7 L199.8,179.9 L205.2,181.5 L207.0,179.6 L209.9,180.2 L206.4,185.0 L202.6,185.4 L187.4,193.8 L174.6,204.1 L176.2,209.6 L180.3,212.2 L189.0,212.2 L192.1,210.2 L192.8,216.1 L182.0,218.2 L183.9,220.9 L181.0,222.0 L185.4,224.1 L186.2,226.9 L184.2,229.1 L181.2,227.6 L182.9,235.6 L179.0,234.8 L178.8,232.6 L175.6,235.0 L169.3,233.9 L168.7,231.6 L167.7,236.3 L164.3,237.7 L164.6,239.6 L159.1,240.1 L158.8,243.0 L156.8,242.2 L154.3,239.8 L155.4,237.3 L159.1,238.8 L161.8,236.7 L160.0,235.5 L161.6,233.3 L159.6,230.2 L163.2,229.2 L161.9,223.7 L149.5,223.9 L149.3,220.2 L151.3,222.1 L153.5,221.1 L150.4,220.6 L152.1,217.5 L148.4,217.5 L146.1,221.2 L142.2,218.9 L142.2,222.5 L145.6,223.3 L143.1,225.2 L141.2,222.4 L139.5,228.1 L142.4,229.0 L140.3,232.6 L143.1,233.0 L145.1,237.6 L143.3,240.7 L144.0,245.6 L135.6,251.5 L140.2,253.9 L131.8,256.8 L124.8,250.6 L118.1,249.1 L118.6,245.7 L115.7,245.8 L112.7,242.4 L112.9,235.7 L110.4,238.0 L107.2,234.6 L110.1,231.0 L107.2,230.4 L107.4,228.4 L104.0,231.7 L96.5,228.2 L94.9,230.1 L94.5,228.2 L90.7,226.7 L92.7,226.0 L86.7,224.2 L82.9,226.2 L81.7,224.9 L71.7,226.2 L68.2,225.0 L59.4,210.7 L59.2,204.5 L51.5,204.5 L47.9,199.6 L49.3,187.6 L42.3,186.8 L35.7,182.5 L37.8,175.2 L53.3,158.7 L57.2,158.5 L61.0,164.5 L63.5,164.8 L83.6,159.7 L93.3,143.7 L104.4,138.5 L110.9,128.0 L113.3,120.4 L124.7,115.3 L123.2,119.6 Z", "pins": []}, {"name": "Sikkim", "label": "Sikkim", "cx": 412.6, "cy": 167.4, "d": "M416.0,156.9 L420.7,161.0 L418.4,167.5 L421.2,173.1 L417.7,176.0 L414.3,174.9 L411.7,177.1 L405.0,176.0 L403.5,174.4 L404.1,168.9 L407.2,162.1 L405.6,159.8 L416.0,156.9 Z", "pins": [{"x": 423.4, "y": 168.1, "type": "School", "name": "Sikkim Model School", "since": 2023, "img": "https://picsum.photos/seed/Sikkim0/200/130"}]}, {"name": "Tamil Nadu", "label": "Tamil\nNadu", "cx": 212.7, "cy": 496.1, "d": "M244.2,446.0 L251.0,449.2 L250.8,448.1 L250.9,448.0 L250.9,447.8 L250.9,447.8 L250.9,447.7 L251.3,451.1 L249.5,460.9 L247.5,467.1 L244.8,469.6 L241.2,477.5 L239.2,478.2 L239.5,476.6 L237.3,476.8 L239.0,478.5 L237.7,479.0 L240.5,480.2 L239.6,485.0 L241.6,496.6 L238.6,497.8 L241.5,499.9 L242.1,510.0 L237.1,508.8 L236.8,509.7 L235.5,509.8 L235.6,509.9 L237.7,510.3 L237.9,510.0 L238.1,510.3 L239.2,510.5 L235.0,510.0 L236.3,509.4 L235.4,509.1 L230.4,510.9 L229.9,515.3 L222.6,526.2 L225.3,529.6 L228.4,530.3 L221.3,530.5 L212.0,534.0 L208.1,538.2 L209.3,540.9 L206.8,542.8 L206.1,548.4 L196.3,553.0 L195.8,554.2 L191.2,553.3 L186.7,549.8 L190.2,545.1 L188.0,541.1 L189.7,538.6 L187.5,535.6 L192.8,526.0 L191.7,524.1 L187.9,523.9 L190.1,516.8 L188.6,514.1 L190.5,511.9 L189.3,509.3 L184.3,511.9 L181.3,510.2 L181.0,503.6 L182.9,500.7 L177.9,497.7 L180.8,495.3 L179.4,492.0 L174.0,492.6 L175.7,489.2 L169.8,487.1 L169.5,485.0 L175.1,482.3 L176.2,484.1 L181.7,484.8 L182.9,480.6 L193.2,481.3 L194.5,477.7 L198.1,477.5 L200.1,474.2 L194.1,471.5 L196.9,469.2 L196.6,463.3 L199.4,463.2 L201.3,459.3 L205.7,459.6 L209.1,461.4 L208.5,462.8 L213.8,464.2 L218.7,455.4 L227.6,456.4 L228.9,453.8 L233.0,452.8 L233.1,450.1 L239.4,452.6 L238.9,451.1 L242.9,449.8 L244.2,446.0 Z M230.8,529.4 L231.0,530.7 L233.3,532.7 L230.5,531.0 L228.8,530.8 L230.8,529.4 Z", "pins": []}, {"name": "Tripura", "label": "Tripura", "cx": 477.5, "cy": 243.2, "d": "M486.2,227.8 L488.0,230.5 L486.8,233.3 L489.1,234.4 L488.9,240.8 L487.0,245.0 L486.1,243.3 L484.0,245.3 L481.8,243.6 L482.1,248.5 L478.0,252.8 L479.3,256.2 L475.0,259.2 L471.0,252.5 L471.1,256.9 L469.8,256.2 L465.9,243.4 L468.3,238.6 L470.2,238.7 L470.2,236.1 L474.5,236.6 L475.9,233.7 L477.8,235.4 L477.5,233.3 L480.6,235.5 L481.0,231.6 L484.9,230.6 L486.2,227.8 Z", "pins": [{"x": 472.7, "y": 246.6, "type": "School", "name": "Tripura Public School", "since": 2021, "img": "https://picsum.photos/seed/Tripura0/200/130"}, {"x": 477.9, "y": 253.0, "type": "College", "name": "Tripura University", "since": 2020, "img": "https://picsum.photos/seed/Tripura1/200/130"}]}, {"name": "Uttar Pradesh", "label": "Uttar\nPradesh", "cx": 255.6, "cy": 180.2, "d": "M196.5,111.1 L203.4,114.3 L198.8,121.7 L200.6,125.5 L203.8,125.0 L204.5,128.2 L212.9,123.7 L216.7,127.9 L223.1,130.0 L218.9,132.7 L222.6,136.0 L227.2,136.4 L232.7,141.9 L239.9,141.2 L243.8,144.7 L246.8,142.4 L254.7,147.9 L255.7,145.2 L268.5,151.7 L270.6,156.2 L273.1,155.6 L281.9,161.7 L285.5,160.4 L293.1,165.2 L298.2,164.4 L298.7,168.7 L307.7,169.7 L310.3,172.1 L311.7,169.2 L316.2,169.4 L322.1,172.2 L324.8,180.8 L328.6,181.4 L328.4,183.9 L332.0,186.1 L325.4,185.8 L324.7,187.8 L321.9,188.3 L327.2,191.1 L327.0,193.7 L323.9,195.0 L327.1,198.7 L334.3,201.0 L336.3,203.9 L330.4,203.6 L329.5,205.3 L325.7,204.1 L320.6,209.7 L310.6,214.7 L311.0,220.9 L314.7,225.8 L311.8,228.3 L312.9,231.0 L307.7,239.8 L302.7,240.7 L297.3,235.8 L299.3,232.4 L299.2,225.4 L292.7,224.2 L292.2,226.4 L289.9,226.0 L288.0,221.9 L283.3,221.7 L282.1,218.2 L276.3,217.2 L275.5,214.5 L273.9,216.9 L269.6,215.1 L266.9,220.5 L260.3,219.5 L261.8,214.5 L260.8,216.2 L258.3,215.7 L259.8,217.2 L256.2,215.3 L256.5,216.9 L250.0,218.0 L252.8,214.9 L249.5,209.9 L241.4,213.6 L241.6,216.4 L235.8,214.9 L234.3,216.7 L232.5,216.1 L234.3,213.0 L230.4,211.6 L230.6,215.7 L227.1,216.2 L226.3,214.6 L225.0,215.5 L224.7,212.9 L222.0,215.1 L223.6,211.4 L221.4,213.8 L220.3,212.5 L224.2,210.9 L223.2,207.3 L221.3,209.8 L219.3,208.4 L220.9,209.8 L219.9,211.3 L217.7,209.6 L213.2,212.7 L216.0,213.3 L217.1,219.1 L220.2,222.1 L219.6,226.2 L222.2,225.5 L223.9,231.2 L220.4,234.6 L214.8,230.4 L211.5,232.2 L208.0,221.2 L213.5,215.8 L210.6,210.9 L213.3,207.2 L220.7,206.0 L219.6,203.5 L221.8,202.5 L227.1,189.7 L224.2,187.1 L224.4,185.0 L211.7,181.2 L208.9,181.9 L209.0,179.6 L205.2,181.5 L199.8,179.9 L193.4,183.3 L193.3,181.3 L199.5,178.9 L199.9,178.2 L195.1,177.3 L198.2,174.7 L191.1,166.6 L190.4,162.7 L195.5,159.9 L194.2,157.1 L195.6,153.9 L190.8,147.7 L191.3,144.6 L188.8,142.9 L186.6,127.1 L188.6,120.7 L196.5,111.1 Z", "pins": [{"x": 256.6, "y": 180.3, "type": "School", "name": "Uttar Pradesh Model School", "since": 2023, "img": "https://picsum.photos/seed/UttarPradesh0/200/130"}, {"x": 263.1, "y": 191.8, "type": "College", "name": "Uttar Pradesh College of Engineering", "since": 2020, "img": "https://picsum.photos/seed/UttarPradesh1/200/130"}]}, {"name": "Uttaranchal", "label": "Uttarakhand", "cx": 228.5, "cy": 116.1, "d": "M225.5,90.0 L232.8,98.6 L236.2,100.5 L241.5,99.7 L248.9,104.0 L248.7,107.7 L264.7,114.1 L251.8,124.1 L252.6,127.2 L249.3,130.2 L250.4,134.9 L247.3,137.0 L244.2,144.6 L241.5,142.1 L240.1,142.9 L239.9,141.2 L232.7,141.9 L227.2,136.4 L222.6,136.0 L218.9,132.7 L223.1,130.0 L216.7,127.9 L214.1,124.2 L211.3,123.2 L204.5,128.2 L203.8,125.0 L200.6,125.5 L198.8,121.7 L203.4,114.3 L196.1,110.9 L201.0,108.6 L198.6,103.9 L202.5,96.3 L211.8,93.5 L223.4,97.2 L223.1,92.9 L225.5,90.0 Z", "pins": [{"x": 234.3, "y": 109.5, "type": "School", "name": "Uttaranchal Sr. Secondary School", "since": 2021, "img": "https://picsum.photos/seed/Uttaranchal0/200/130"}, {"x": 234.0, "y": 127.9, "type": "College", "name": "Uttaranchal University", "since": 2022, "img": "https://picsum.photos/seed/Uttaranchal1/200/130"}]}, {"name": "West Bengal", "label": "West\nBengal", "cx": 402.8, "cy": 241.9, "d": "M407.7,282.6 L409.3,284.3 L409.0,286.6 L407.5,285.5 L407.8,285.1 L407.8,284.5 L407.1,284.1 L407.5,283.9 L407.7,282.6 Z M405.9,280.4 L406.6,283.0 L405.3,285.3 L403.9,284.4 L405.9,280.4 Z M409.4,280.7 L410.0,280.8 L410.2,280.8 L410.1,281.4 L410.7,282.5 L410.0,282.7 L409.4,283.7 L409.3,282.0 L408.3,281.8 L409.3,281.3 L409.4,281.0 L409.4,280.7 Z M403.6,174.3 L411.7,177.1 L414.9,174.8 L420.4,176.5 L420.5,179.7 L423.5,179.9 L425.6,182.5 L430.5,181.3 L440.0,184.6 L440.3,189.6 L437.2,192.5 L437.6,195.1 L435.7,194.0 L436.0,197.3 L434.0,199.2 L426.3,195.9 L424.9,190.6 L422.3,189.3 L421.4,191.2 L424.4,193.5 L420.0,193.9 L410.7,186.8 L409.8,189.0 L412.8,189.4 L413.6,191.4 L406.8,195.6 L405.5,202.6 L408.5,202.3 L413.9,208.3 L419.3,208.1 L419.9,211.2 L423.2,212.6 L421.5,215.1 L412.0,214.5 L411.1,219.5 L409.6,221.0 L405.9,219.6 L406.7,221.1 L403.4,225.0 L409.8,230.6 L417.8,232.8 L418.5,238.5 L414.6,241.0 L414.3,245.3 L419.0,248.2 L417.5,253.1 L422.9,253.9 L420.0,258.0 L422.4,261.2 L422.0,264.8 L419.2,263.4 L421.2,264.5 L421.7,265.6 L422.2,265.8 L421.8,266.6 L421.0,266.7 L420.4,267.1 L419.9,267.8 L420.1,269.3 L418.4,266.8 L416.9,267.5 L416.9,267.3 L416.7,267.2 L416.7,267.1 L416.5,267.0 L416.7,266.5 L416.6,266.1 L416.5,267.0 L416.8,267.5 L420.6,270.9 L420.5,270.8 L420.0,270.7 L419.4,270.7 L417.7,274.0 L417.1,273.8 L416.4,273.6 L415.8,273.6 L416.2,273.2 L416.8,272.1 L416.9,271.4 L416.4,271.2 L415.7,273.5 L415.9,273.8 L416.5,273.9 L415.5,275.8 L415.2,274.7 L414.5,274.2 L415.2,279.6 L414.0,278.4 L414.5,279.8 L414.3,279.9 L414.0,279.8 L413.9,279.8 L413.6,280.8 L413.0,280.3 L413.5,279.6 L413.6,279.3 L413.5,279.0 L413.0,278.6 L413.5,278.1 L413.8,278.3 L414.0,278.3 L414.1,278.0 L414.2,277.5 L414.2,277.2 L412.9,278.6 L413.5,279.6 L413.1,279.6 L412.8,279.7 L412.6,279.8 L412.6,280.0 L412.5,278.7 L412.4,278.6 L412.0,278.6 L412.3,277.7 L411.3,280.2 L410.8,279.9 L411.3,279.5 L411.0,278.5 L410.6,278.5 L410.9,281.9 L410.2,281.4 L410.5,280.0 L410.4,279.7 L410.2,279.4 L410.2,280.8 L408.5,280.2 L409.4,281.0 L408.2,281.8 L408.8,282.7 L408.6,283.3 L406.4,280.3 L407.6,276.4 L407.2,274.6 L404.6,273.7 L405.3,271.9 L402.9,273.0 L402.1,269.9 L401.7,269.3 L400.9,269.1 L402.0,272.7 L402.8,273.6 L403.3,273.9 L405.9,274.2 L406.9,275.9 L404.4,277.7 L403.8,276.6 L403.0,275.9 L402.4,275.9 L404.2,277.7 L401.8,281.9 L392.9,285.7 L388.0,278.8 L383.9,280.6 L383.7,277.1 L377.7,275.1 L381.1,272.1 L378.6,266.6 L371.7,262.5 L372.1,259.6 L373.8,259.2 L374.2,258.3 L367.6,258.2 L360.0,252.8 L360.8,248.7 L364.4,248.3 L364.2,246.5 L369.4,249.7 L372.2,245.6 L379.2,244.4 L379.2,241.6 L388.1,241.7 L388.1,237.4 L392.4,238.6 L393.1,235.9 L397.1,235.2 L395.9,233.4 L399.4,230.2 L398.6,226.7 L401.4,226.4 L399.6,223.0 L402.6,220.4 L398.7,216.4 L400.3,212.9 L398.4,210.2 L401.7,207.8 L403.7,208.7 L404.6,208.4 L404.1,204.7 L399.3,200.1 L400.0,197.7 L409.0,191.5 L406.7,188.8 L407.8,187.6 L405.3,187.9 L406.7,181.4 L403.0,176.3 L403.6,174.3 Z M418.3,283.8 L420.3,282.7 L420.0,285.5 L418.3,283.8 Z M418.1,278.8 L421.1,277.7 L421.1,279.4 L418.1,278.8 Z M417.0,273.8 L418.8,274.5 L417.8,275.2 L416.7,276.3 L417.5,277.8 L415.8,275.8 L417.0,273.8 Z M420.1,270.7 L421.8,272.0 L421.3,273.5 L420.8,272.6 L420.6,272.5 L420.5,272.5 L420.3,272.5 L420.3,272.4 L420.0,272.2 L419.9,272.2 L420.3,272.6 L420.8,272.7 L421.3,273.6 L421.1,274.0 L421.4,274.6 L420.6,272.9 L420.7,273.9 L419.1,273.4 L420.1,270.7 Z M422.7,270.4 L424.9,274.8 L424.2,275.4 L422.0,272.8 L422.7,270.4 Z M421.5,266.7 L423.0,269.4 L421.9,271.8 L421.0,270.4 L421.6,270.2 L421.5,266.7 Z M421.0,267.1 L420.9,268.7 L421.5,270.0 L420.8,270.4 L421.0,270.5 L421.0,270.6 L420.6,270.2 L420.7,269.9 L420.2,269.5 L420.4,268.2 L419.9,267.8 L421.0,267.1 Z", "pins": [{"x": 395.4, "y": 244.4, "type": "School", "name": "West Bengal Academy", "since": 2022, "img": "https://picsum.photos/seed/WestBengal0/200/130"}]}]}
 </script>
+<!-- ===== WHAT WE DO ===== -->
+<section id="what-we-do" style="text-align:center; background:var(--green-100);">
+<div class="label reveal">WHAT WE DO</div>
+<h2 class="section-title reveal">End-to-End Outreach Solutions</h2>
+<div class="cards-grid">
+<div class="card reveal"><h3>Marketing &amp; Promotion</h3><p>Integrated campaigns to increase brand visibility and engagement.</p></div>
+<div class="card reveal"><h3>Institutional Outreach</h3><p>Building strong relationships with schools, colleges &amp; institutions.</p></div>
+<div class="card reveal"><h3>Events &amp; Engagements</h3><p>Organizing impactful events, webinars and seminars across India.</p></div>
+<div class="card reveal"><h3>Lead Generation &amp; Support</h3><p>Targeted lead generation and complete support till conversion.</p></div>
+<div class="card reveal"><h3>Strategy &amp; Positioning</h3><p>Data-driven strategies to position your brand strongly in the Indian market.</p></div>
+</div>
+</section>
 <!-- ===== PLANNER ===== -->
-<section>
+<section id="smart-planning">
 <div class="label reveal">SMART PLANNING</div>
 <h2 class="section-title reveal">Plan Your India Outreach in Minutes</h2>
 <p class="lead reveal">Use our simple planner to get a customized outreach strategy based on your goals.</p>
-<div class="reveal" style="margin:18px 0 10px;"><a class="btn" href="#">Try Our Planner →</a></div>
+<div class="reveal" style="margin:18px 0 10px;"><a class="btn" href="#contact">Try Our Planner →</a></div>
 <div class="steps reveal">
 <div class="step"><b>Select Country</b><span>1</span></div>
 <div class="connector"></div>
@@ -822,20 +775,8 @@
 <div class="step"><b>Get Strategy</b><span>5</span></div>
 </div>
 </section>
-<!-- ===== WHAT WE DO ===== -->
-<section style="text-align:center; background:var(--green-100);">
-<div class="label reveal">WHAT WE DO</div>
-<h2 class="section-title reveal">End-to-End Outreach Solutions</h2>
-<div class="cards-grid">
-<div class="card reveal"><h3>Marketing &amp; Promotion</h3><p>Integrated campaigns to increase brand visibility and engagement.</p></div>
-<div class="card reveal"><h3>Institutional Outreach</h3><p>Building strong relationships with schools, colleges &amp; institutions.</p></div>
-<div class="card reveal"><h3>Events &amp; Engagements</h3><p>Organizing impactful events, webinars and seminars across India.</p></div>
-<div class="card reveal"><h3>Lead Generation &amp; Support</h3><p>Targeted lead generation and complete support till conversion.</p></div>
-<div class="card reveal"><h3>Strategy &amp; Positioning</h3><p>Data-driven strategies to position your brand strongly in the Indian market.</p></div>
-</div>
-</section>
 <!-- ===== PARTNER JOURNEY ===== -->
-<section>
+<section id="partner-journey">
 <div class="label reveal">PARTNER JOURNEY</div>
 <h2 class="section-title reveal">From Strategy to Meaningful Results</h2>
 <p class="lead reveal">We follow a proven approach to ensure measurable outcomes for our partners.</p>
@@ -851,17 +792,6 @@
 <div class="step"><b>Results &amp; Growth</b></div>
 </div>
 </section>
-<!-- ===== STAT BAND ===== -->
-<div class="band reveal">
-<div class="sans" style="display:flex; align-items:center; gap:12px;">
-<span style="font-size:26px;"></span>
-<span>Trusted by Global Education<br/>Brands Across the World</span>
-</div>
-<div class="stat"><b class="countup" data-suffix="+" data-target="5000">0</b><span>Institutions Associated</span></div>
-<div class="stat"><b class="countup" data-suffix="+" data-target="28">0</b><span>States &amp; UTs Covered</span></div>
-<div class="stat"><b class="countup" data-suffix="+" data-target="100">0</b><span>Cities Active</span></div>
-<div class="stat"><b class="countup" data-suffix="L+" data-target="10">0</b><span>Students Reached Annually</span></div>
-</div>
 <!-- ===== CTA ===== -->
 <div class="cta-band reveal">
 <div class="sans" style="display:flex; align-items:center; gap:14px;">
@@ -882,7 +812,7 @@
 </a>
 </div>
 </section>
-<footer>
+<footer id="contact">
 <div class="foot-grid">
 <div><h4>MINDTREE International</h4><p>We are a marketing &amp; outreach partner helping global education brands build visibility, engage institutions, and connect with students across India.</p></div>
 <div><h4>Quick Links</h4>Home<br/>About Us<br/>What We Do<br/>Our Reach</div>
@@ -1027,6 +957,19 @@
   })();
 
 
+  // ===== Top nav mobile toggle =====
+  (function(){
+    const toggle = document.getElementById('navToggle');
+    const mobile = document.getElementById('navMobile');
+    if(!toggle || !mobile) return;
+    toggle.addEventListener('click', ()=>{
+      mobile.classList.toggle('open');
+    });
+    mobile.querySelectorAll('a').forEach(a=>{
+      a.addEventListener('click', ()=> mobile.classList.remove('open'));
+    });
+  })();
+
   // ===== Hero image slider =====
   (function(){
     const slider = document.getElementById('heroSlider');
@@ -1048,9 +991,14 @@
     const dots = Array.from(dotsWrap.children);
 
     function goTo(index){
-      slides[current].classList.remove('active');
+      const prev = current;
       dots[current].classList.remove('active');
       current = (index + slides.length) % slides.length;
+      if(prev !== current){
+        slides[prev].classList.remove('active');
+        slides[prev].classList.add('leaving');
+        setTimeout(()=>{ slides[prev].classList.remove('leaving'); }, 700);
+      }
       slides[current].classList.add('active');
       dots[current].classList.add('active');
     }
@@ -1072,23 +1020,6 @@
     startAuto();
   })();
 
-  // ===== Mobile nav toggle =====
-  (function(){
-    const btn = document.getElementById('hamburgerBtn');
-    const links = document.getElementById('navLinks');
-    if(!btn || !links) return;
-    btn.addEventListener('click', ()=>{
-      btn.classList.toggle('open');
-      links.classList.toggle('open');
-    });
-    links.querySelectorAll('a').forEach(a=>{
-      a.addEventListener('click', ()=>{
-        btn.classList.remove('open');
-        links.classList.remove('open');
-      });
-    });
-  })();
-
   const obs = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
       if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
@@ -1097,25 +1028,28 @@
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
   // count up
-  const counters = document.querySelectorAll('.countup');
-  const cObs = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        const el = e.target;
-        const target = +el.dataset.target;
-        const suffix = el.dataset.suffix || '+';
-        let cur = 0;
-        const step = Math.max(1, Math.round(target/60));
-        const t = setInterval(()=>{
-          cur += step;
-          if(cur>=target){ cur=target; clearInterval(t); }
-          el.textContent = cur.toLocaleString()+suffix;
-        }, 25);
-        cObs.unobserve(el);
-      }
-    });
-  },{threshold:0.5});
-  counters.forEach(c=>cObs.observe(c));
+  const statsSection = document.getElementById('stats');
+  if(statsSection){
+    const cObs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          statsSection.querySelectorAll('.countup').forEach(el=>{
+            const target = +el.dataset.target;
+            const suffix = el.dataset.suffix || '+';
+            let cur = 0;
+            const step = Math.max(1, Math.round(target/60));
+            const t = setInterval(()=>{
+              cur += step;
+              if(cur>=target){ cur = target; clearInterval(t); }
+              el.textContent = cur.toLocaleString()+suffix;
+            }, 25);
+          });
+          cObs.unobserve(e.target);
+        }
+      });
+    },{threshold:0.25});
+    cObs.observe(statsSection);
+  }
 </script>
 <a aria-label="Chat with us on WhatsApp" class="wa-float" href="https://wa.me/919891123070" rel="noopener" target="_blank">
 <span class="wa-ring"></span>
